@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberPath Academy — Guided Cybersecurity Labs</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navbar Khas TryHackMe -->
+    <nav class="thm-navbar">
+        <div class="nav-left">
+            <span class="brand-logo" onclick="switchTab('rooms')">🛡️ CyberPath <span class="accent">Academy</span></span>
+            <button class="nav-link active" id="tabRooms" onclick="switchTab('rooms')">📚 Rooms</button>
+            <button class="nav-link" id="tabPaths" onclick="switchTab('paths')">🗺️ Learning Paths</button>
+            <button class="nav-link" id="tabBadges" onclick="switchTab('badges')">🏅 Badges</button>
+        </div>
+        <div class="nav-right">
+            <div class="stat-pill">🔥 <span id="streakCount">1</span> Day Streak</div>
+            <div class="stat-pill xp-pill">⚡ <span id="userXp">0</span> XP</div>
+        </div>
+    </nav>
+
+    <!-- VIEW 1: DASHBOARD DAFTAR ROOMS -->
+    <main id="dashboardView" class="container">
+        <header class="hero-banner">
+            <div>
+                <h1>Belajar Keamanan Siber Langkah demi Langkah</h1>
+                <p>Pilih <b>Room</b> di bawah, nyalakan <b>Target Machine</b> virtual, dan selesaikan setiap <b>Task</b> untuk mengumpulkan XP &amp; Badges.</p>
+            </div>
+            <div class="filter-group">
+                <button class="filter-btn active" onclick="filterRooms('ALL', this)">Semua (6)</button>
+                <button class="filter-btn" onclick="filterRooms('Easy', this)">Easy</button>
+                <button class="filter-btn" onclick="filterRooms('Medium', this)">Medium</button>
+            </div>
+        </header>
+
+        <section id="roomsGrid" class="rooms-grid"></section>
+    </main>
+
+    <!-- VIEW 2: LEARNING PATHS (JALUR BELAJAR) -->
+    <main id="pathsView" class="container hidden">
+        <header class="hero-banner">
+            <div>
+                <h1>🗺️ Guided Learning Paths</h1>
+                <p>Ikuti kurikulum terstruktur dari pemula hingga siap kerja sebagai Penetration Tester.</p>
+            </div>
+        </header>
+        <section id="pathsGrid" class="paths-grid"></section>
+    </main>
+
+    <!-- VIEW 3: BADGES (KOLEKSI LENCANA) -->
+    <main id="badgesView" class="container hidden">
+        <header class="hero-banner">
+            <div>
+                <h1>🏅 Pencapaian &amp; Badges</h1>
+                <p>Selesaikan setiap Room untuk membuka lencana keahlian keamanan siber Anda.</p>
+            </div>
+        </header>
+        <section id="badgesGrid" class="badges-grid"></section>
+    </main>
+
+    <!-- VIEW 4: SPLIT-SCREEN ROOM WORKSPACE -->
+    <main id="roomWorkspaceView" class="workspace-container hidden">
+        <!-- Panel Kiri: Materi & Tasks -->
+        <div class="workspace-left">
+            <div class="room-top-bar">
+                <button class="btn-back" onclick="switchTab('rooms')">◀ Kembali ke Rooms</button>
+                <span id="roomDifficultyBadge" class="diff-badge">Easy</span>
+            </div>
+
+            <div class="room-header-card">
+                <h2 id="activeRoomTitle">Judul Room</h2>
+                <p id="activeRoomDesc">Deskripsi singkat room.</p>
+                
+                <!-- Panel Start Target Machine -->
+                <div class="machine-box">
+                    <div>
+                        <div class="machine-label">TARGET MACHINE</div>
+                        <div id="machineStatusText" class="machine-ip">Offline — Klik Start Machine untuk deploy target</div>
+                    </div>
+                    <div class="machine-actions">
+                        <span id="machineTimer" class="timer-badge hidden">59:59</span>
+                        <button id="startMachineBtn" class="btn-start-machine" onclick="toggleTargetMachine()">▶ Start Machine</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tasksContainer" class="tasks-list"></div>
+        </div>
+
+        <!-- Panel Kanan: Virtual AttackBox Terminal -->
+        <div class="workspace-right">
+            <div class="attackbox-header">
+                <span>💻 AttackBox Terminal (root@cyberpath)</span>
+                <span class="status-online">● CONNECTED</span>
+            </div>
+            <div id="attackBoxOutput" class="attackbox-output">CyberPath AttackBox OS v2.0 Ready.
+Ketik 'help' untuk melihat daftar perintah pentest yang tersedia.
+------------------------------------------------------------------</div>
+            <div class="attackbox-input-row">
+                <span class="prompt">root@attackbox:~#</span>
+                <input type="text" id="attackBoxInput" placeholder="Ketik perintah (misal: help, nmap <IP>, curl <IP>)..." autocomplete="off" spellcheck="false">
+            </div>
+        </div>
+    </main>
+
+    <script src="rooms-data.js"></script>
+    <script src="machine.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
