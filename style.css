@@ -333,3 +333,60 @@ body {
     .thm-navbar { flex-wrap: wrap; gap: 10px; padding: 10px 14px; }
     .nav-left { flex-wrap: wrap; gap: 8px; }
 }
+
+/* AttackBox Tab & Mini-Browser */
+.attack-tabs { display: flex; gap: 6px; }
+.attack-tab-btn {
+    background: #1e293b;
+    color: #94a3b8;
+    border: 1px solid #334155;
+    padding: 4px 10px;
+    border-radius: 5px;
+    font-size: 0.78rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+.attack-tab-btn.active {
+    background: #22c55e;
+    color: #052e16;
+    border-color: #22c55e;
+}
+
+.attack-subview {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    overflow: hidden;
+}
+
+.browser-url-bar {
+    display: flex;
+    gap: 8px;
+    padding: 8px 12px;
+    background: #1e293b;
+    border-bottom: 1px solid #334155;
+}
+.browser-url-bar input {
+    flex: 1;
+    padding: 6px 10px;
+    border-radius: 5px;
+    border: 1px solid #475569;
+    background: #0f172a;
+    color: #38bdf8;
+    font-family: monospace;
+    font-size: 0.85rem;
+}
+.browser-url-bar button {
+    background: #38bdf8;
+    color: #082f49;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+}
+.browser-screen {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px;
+}

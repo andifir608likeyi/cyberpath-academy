@@ -90,23 +90,46 @@
         </div>
 
         <!-- Panel Kanan: Virtual AttackBox Terminal -->
+                <!-- Panel Kanan: AttackBox (Terminal & Mini-Browser) -->
         <div class="workspace-right">
             <div class="attackbox-header">
-                <span>💻 AttackBox Terminal (root@cyberpath)</span>
-                <span class="status-online">● CONNECTED</span>
+                <div class="attack-tabs">
+                    <button id="btnTabTerm" class="attack-tab-btn active" onclick="switchAttackTab('term')">💻 Terminal</button>
+                    <button id="btnTabWeb" class="attack-tab-btn" onclick="switchAttackTab('web')">🌐 Web Browser</button>
+                </div>
+                <span class="status-online">● ATTACKBOX</span>
             </div>
-            <div id="attackBoxOutput" class="attackbox-output">CyberPath AttackBox OS v2.0 Ready.
+
+            <!-- Mode 1: Terminal -->
+            <div id="attackTermView" class="attack-subview">
+                <div id="attackBoxOutput" class="attackbox-output">CyberPath AttackBox OS v2.0 Ready.
 Ketik 'help' untuk melihat daftar perintah pentest yang tersedia.
 ------------------------------------------------------------------</div>
-            <div class="attackbox-input-row">
-                <span class="prompt">root@attackbox:~#</span>
-                <input type="text" id="attackBoxInput" placeholder="Ketik perintah (misal: help, nmap <IP>, curl <IP>)..." autocomplete="off" spellcheck="false">
+                <div class="attackbox-input-row">
+                    <span class="prompt">root@attackbox:~#</span>
+                    <input type="text" id="attackBoxInput" placeholder="Ketik perintah (misal: help, nmap <IP>, curl <IP>)..." autocomplete="off" spellcheck="false">
+                </div>
+            </div>
+
+            <!-- Mode 2: Simulated Mini-Browser -->
+            <div id="attackBrowserView" class="attack-subview hidden" style="font-family:sans-serif; background:#0b1120;">
+                <div class="browser-url-bar">
+                    <input type="text" id="miniBrowserUrl" placeholder="http://10.10.x.x" onkeydown="if(event.key==='Enter') loadMiniBrowserUrl()">
+                    <button onclick="loadMiniBrowserUrl()">Go ▶</button>
+                </div>
+                <div id="miniBrowserScreen" class="browser-screen">
+                    <div style="text-align:center; padding:40px 20px; color:#94a3b8;">
+                        <div style="font-size:2rem; margin-bottom:8px;">🌐</div>
+                        <p style="font-size:0.88rem;">Masukkan IP Target Machine (misal: <code>http://10.10.88.104</code>) di atas lalu klik <b>Go</b>.</p>
+                    </div>
+                </div>
             </div>
         </div>
     </main>
 
     <script src="rooms-data.js"></script>
     <script src="machine.js"></script>
+    <script src="browser.js"></script>
     <script src="app.js"></script>
 </body>
 </html>
