@@ -106,6 +106,12 @@ function runAttackBoxCommand(cmd) {
     if (lower.startsWith('hashcat')) {
         return '[INFO] Cracking MD5 hash dumped from ' + targetIp + ' using rockyou.txt...\n[SUCCESS] Hash cracked! Flag: THM{cr4ck1ng_w34k_h4sh3s_2026}';
     }
+    if (lower.startsWith('kerberoast')) {
+        return '[INFO] Requesting TGS tickets for SPN MSSQLSvc/dc01.corp.local on ' + targetIp + '...\n[SUCCESS] TGS Hash cracked! Domain Admin Flag: THM{k3rb3r04st1ng_d0m41n_4dm1n}';
+    }
+    if (lower.startsWith('bof-exploit')) {
+        return '[INFO] Sending 512 bytes cyclic pattern + JMP ESP + shellcode to ' + targetIp + '...\n[SUCCESS] EIP Overwritten! Root Shell Spawned. Flag: THM{buff3r_0v3rfl0w_31p_c0ntr0l}';
+    }
 
     return 'Perintah dieksekusi ke ' + targetIp + ', tetapi tidak ada output khusus. Cek petunjuk Task di sebelah kiri.';
 }

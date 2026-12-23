@@ -174,6 +174,62 @@ const cyberRooms = [
                 answer: "THM{cr4ck1ng_w34k_h4sh3s_2026}"
             }
         ]
+    },
+    {
+        id: "ad-kerberoasting",
+        icon: "🏢",
+        badgeName: "Domain Dominator",
+        title: "Active Directory: Kerberoasting",
+        difficulty: "Hard",
+        xp: 500,
+        targetIp: "10.10.250.10",
+        desc: "Eksploitasi layanan Kerberos pada Windows Active Directory untuk mengekstrak tiket TGS dan mendapatkan akses Domain Admin.",
+        tasks: [
+            {
+                id: "ad1",
+                title: "Task 1: Enumerasi Service Principal Name (SPN)",
+                theory: "Kerberoasting menargetkan akun layanan (Service Accounts) yang memiliki atribut SPN terdaftar di Active Directory.\n\nNyalakan mesin target dan jalankan <code>kerberoast 10.10.250.10</code> di AttackBox Terminal untuk meminta tiket TGS.",
+                question: "Jenis tiket Kerberos apa yang diminta penyerang untuk di-crack secara offline?",
+                hint: "Singkatan 3 huruf kapital (Ticket Granting Service).",
+                answer: "TGS"
+            },
+            {
+                id: "ad2",
+                title: "Task 2: Dump Domain Admin Flag",
+                theory: "Setelah tiket TGS berhasil di-crack, gunakan kredensial akun layanan untuk mengakses Domain Controller dan membaca file flag administrator.",
+                question: "Masukkan Domain Admin Flag yang muncul di output kerberoast:",
+                hint: "Jalankan kerberoast 10.10.250.10 di terminal kanan.",
+                answer: "THM{k3rb3r04st1ng_d0m41n_4dm1n}"
+            }
+        ]
+    },
+    {
+        id: "buffer-overflow-101",
+        icon: "💥",
+        badgeName: "Memory Wrecker",
+        title: "Binary Exploitation: Buffer Overflow",
+        difficulty: "Hard",
+        xp: 550,
+        targetIp: "10.10.255.99",
+        desc: "Pelajari cara membanjiri memori stack (EIP/RIP Overwrite) pada program C yang rentan untuk membajak alur eksekusi program.",
+        tasks: [
+            {
+                id: "bof1",
+                title: "Task 1: Memahami Stack & Register EIP",
+                theory: "Ketika program menyalin input tanpa memeriksa panjang buffer (seperti fungsi <code>strcpy()</code>), data berlebih akan menimpa alamat kembalian (Return Address) di stack.",
+                question: "Register x86 mana yang menyimpan alamat instruksi berikutnya yang akan dieksekusi CPU?",
+                hint: "3 huruf kapital (Extended Instruction Pointer).",
+                answer: "EIP"
+            },
+            {
+                id: "bof2",
+                title: "Task 2: Eksploitasi Binary Target",
+                theory: "Nyalakan mesin target dan jalankan <code>bof-exploit 10.10.255.99</code> di AttackBox Terminal untuk mengirim payload NOP sled dan shellcode.",
+                question: "Masukkan Root Flag setelah shell berhasil didapatkan:",
+                hint: "Ketik bof-exploit 10.10.255.99 di terminal kanan.",
+                answer: "THM{buff3r_0v3rfl0w_31p_c0ntr0l}"
+            }
+        ]
     }
 ];
 
@@ -198,5 +254,12 @@ const learningPaths = [
         title: "Jr Penetration Tester Career Path",
         desc: "Jalur komprehensif dari tahap awal reconnaissance hingga mendapatkan akses tertinggi (root) di server Linux.",
         roomIds: ["linux-recon-101", "web-vuln-sqli", "linux-privesc"]
+    },
+        {
+        id: "path-redteam-ops",
+        tag: "ADVANCED • LEVEL 4",
+        title: "Red Team & Enterprise Exploitation",
+        desc: "Jalur tingkat lanjut untuk menembus jaringan perusahaan Active Directory dan eksploitasi memori biner.",
+        roomIds: ["linux-privesc", "ad-kerberoasting", "buffer-overflow-101"]
     }
 ];

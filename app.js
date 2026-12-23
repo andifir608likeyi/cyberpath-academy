@@ -118,7 +118,11 @@ function renderPaths() {
                     <span>Progres Jalur Belajar</span>
                     <span>${pct}%</span>
                 </div>
-                <button class="btn-start-machine" style="width:100%;" onclick="openRoom('${path.roomIds[0]}')">Mulai Belajar ▶</button>
+                    ${pct === 100
+                    ? `<button class="btn-start-machine" style="width:100%; background:#eab308; color:#422006;" onclick="downloadPathCertificate('${path.title}')">🎓 Download Sertifikat Path</button>`
+                    : `<button class="btn-start-machine" style="width:100%;" onclick="openRoom('${path.roomIds[0]}')">Mulai Belajar ▶</button>`
+                }
+
             </div>
         `;
         grid.appendChild(card);
