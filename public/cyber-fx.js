@@ -1,7 +1,7 @@
 (function() {
     // === 1. MATRIX DIGITAL RAIN SUBTLE BACKGROUND ===
     const bgCanvas = document.createElement('canvas');
-    bgCanvas.style.cssText = 'position:fixed; inset:0; z-index:0; pointer-events:none; opacity:0.18;';
+    bgCanvas.style.cssText = 'position:fixed; inset:0; z-index:0; pointer-events:none; opacity:0.32;';
     document.querySelectorAll('nav, main, footer').forEach(el => { el.style.position = 'relative'; el.style.zIndex = '1'; });
 
     document.body.prepend(bgCanvas);
@@ -19,10 +19,10 @@
     let drops = Array(Math.floor(window.innerWidth / fontSize)).fill(1);
 
     setInterval(() => {
-        ctx.fillStyle = 'rgba(7, 13, 25, 0.12)';
-        ctx.fillRect(0, 0, bgCanvas.width, bgCanvas.height);
-        ctx.fillStyle = '#22c55e';
-        ctx.font = fontSize + 'px monospace';
+        ctx.fillStyle = '#4ade80';
+        ctx.shadowColor = '#22c55e';
+        ctx.shadowBlur = 6;
+        ctx.font = 'bold ' + fontSize + 'px monospace';
 
         for (let i = 0; i < drops.length; i++) {
             const text = chars[Math.floor(Math.random() * chars.length)];

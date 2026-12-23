@@ -591,3 +591,7 @@ body {
 .badge-card.unlocked {
     animation: goldPulse 2.8s infinite ease-in-out;
 }
+
+.room-card, .path-card, .badge-card, .room-header-card, .task-card {
+    background: rgba(11, 17, 32, 0.92);
+}
