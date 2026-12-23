@@ -39,18 +39,22 @@
 
             <!-- Pengaturan Profil Pemain -->
             <div class="profile-editor-box">
-                <div style="font-size:0.8rem; color:#94a3b8; font-weight:bold; margin-bottom:8px;">EDIT PROFIL HACKER ANDA</div>
-                <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;" id="avatarPickerRow"></div>
-                <div style="display:flex; gap:8px;">
-                    <input type="text" id="playerNameInput" maxlength="18" placeholder="Masukkan Username..." style="flex:1; padding:8px 12px; border-radius:6px; border:1px solid #334155; background:#0f172a; color:#fff; font-weight:bold;">
-                    <button id="saveProfileBtn" style="background:#22c55e; color:#052e16; border:none; padding:8px 16px; border-radius:6px; font-weight:bold; cursor:pointer;">Simpan Profil</button>
-                <div style="margin-top:10px; padding-top:10px; border-top:1px solid #1e293b; display:flex;              justify-content:space-between; align-items:center;">
-                    <span style="font-size:0.78rem; color:#94a3b8;">Ingin mengulang semua Room dari awal?</span>
-                    <button type="button" onclick="if(confirm('Reset semua XP, Badges, dan progres Room ke 0?')){ localStorage.removeItem('cyberpath_completed'); location.reload(); }" style="background:rgba(239,68,68,0.15); color:#f87171; border:1px solid #ef4444; padding:5px 10px; border-radius:5px; font-size:0.78rem; font-weight:bold; cursor:pointer;">🔄 Reset Progres</button>
+                <div style="font-size:0.78rem; color:#94a3b8; font-weight:bold; letter-spacing:0.5px; margin-bottom:10px;">EDIT PROFIL HACKER ANDA</div>
+                <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;" id="avatarPickerRow"></div>
+                
+                <!-- Baris Input Nama & Tombol Simpan -->
+                <div style="display:flex; gap:8px; margin-bottom:12px;">
+                    <input type="text" id="playerNameInput" maxlength="18" placeholder="Masukkan Username..." style="flex:1; padding:10px 12px; border-radius:8px; border:1px solid #334155; background:#0f172a; color:#fff; font-weight:bold; font-size:0.9rem;">
+                    <button id="saveProfileBtn" style="background:linear-gradient(135deg, #22c55e, #16a34a); color:#052e16; border:none; padding:10px 18px; border-radius:8px; font-weight:bold; cursor:pointer; white-space:nowrap;">💾 Simpan</button>
                 </div>
 
+                <!-- Baris Reset Progres Terpisah Rapi -->
+                <div style="padding-top:10px; border-top:1px solid #1e293b; display:flex; justify-content:space-between; align-items:center; gap:10px;">
+                    <span style="font-size:0.8rem; color:#94a3b8;">Ulangi semua Room &amp; XP dari awal?</span>
+                    <button type="button" onclick="if(confirm('Reset semua XP, Badges, dan progres Room ke 0?')){ localStorage.removeItem('cyberpath_completed'); location.reload(); }" style="background:rgba(239,68,68,0.12); color:#f87171; border:1px solid rgba(239,68,68,0.4); padding:6px 12px; border-radius:6px; font-size:0.78rem; font-weight:bold; cursor:pointer; white-space:nowrap;">🔄 Reset Progres</button>
                 </div>
             </div>
+
 
             <!-- Papan Peringkat XP -->
             <div style="font-size:0.85rem; font-weight:bold; color:#38bdf8; margin:14px 0 8px 0;">PERINGKAT XP GLOBAL (TOP HACKERS)</div>

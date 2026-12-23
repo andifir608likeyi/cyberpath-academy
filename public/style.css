@@ -506,3 +506,68 @@ body {
 .thm-footer-inner strong { color: #f8fafc; }
 .thm-footer-inner a { color: #22c55e; text-decoration: none; font-weight: 600; }
 .thm-footer-inner a:hover { text-decoration: underline; }
+
+/* === VISUAL UPGRADE: CYBER GLOW, GLASSMORPHISM & MODERN BUTTONS === */
+body {
+    background-color: #070d19;
+    background-image: 
+        radial-gradient(circle at 18% 12%, rgba(34, 197, 94, 0.11) 0%, transparent 42%),
+        radial-gradient(circle at 85% 25%, rgba(56, 189, 248, 0.10) 0%, transparent 45%),
+        linear-gradient(rgba(30, 41, 59, 0.35) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(30, 41, 59, 0.35) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+    background-attachment: fixed;
+}
+
+.thm-navbar {
+    background: rgba(17, 24, 39, 0.82);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(51, 65, 85, 0.7);
+}
+
+.hero-banner {
+    background: linear-gradient(135deg, rgba(30, 41, 59, 0.85) 0%, rgba(15, 23, 42, 0.92) 100%);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.room-card, .path-card, .badge-card {
+    background: rgba(17, 24, 39, 0.85);
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(51, 65, 85, 0.65);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.room-card:hover, .path-card:hover {
+    transform: translateY(-6px);
+    border-color: #22c55e;
+    box-shadow: 0 12px 28px rgba(34, 197, 94, 0.18);
+}
+
+.btn-start-machine, .btn-submit-task {
+    background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+    box-shadow: 0 4px 14px rgba(34, 197, 94, 0.3);
+    transition: all 0.2s ease;
+}
+
+.btn-start-machine:hover, .btn-submit-task:hover {
+    filter: brightness(1.1);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(34, 197, 94, 0.45);
+}
+
+.filter-btn {
+    transition: all 0.2s ease;
+}
+
+.filter-btn:hover:not(.active) {
+    border-color: #38bdf8;
+    color: #fff;
+}
+
+.filter-btn.active {
+    background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+    box-shadow: 0 0 15px rgba(34, 197, 94, 0.35);
+}
