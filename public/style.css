@@ -571,3 +571,23 @@ body {
     background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
     box-shadow: 0 0 15px rgba(34, 197, 94, 0.35);
 }
+
+/* === POIN #4: CYBER SCANLINE TERMINAL & BADGE SHIMMER === */
+.attackbox-output {
+    position: relative;
+    background-image: linear-gradient(
+        rgba(18, 16, 16, 0) 50%, 
+        rgba(0, 0, 0, 0.35) 50%
+    );
+    background-size: 100% 4px;
+}
+
+@keyframes goldPulse {
+    0% { box-shadow: 0 0 10px rgba(234, 179, 8, 0.2); }
+    50% { box-shadow: 0 0 24px rgba(234, 179, 8, 0.55); }
+    100% { box-shadow: 0 0 10px rgba(234, 179, 8, 0.2); }
+}
+
+.badge-card.unlocked {
+    animation: goldPulse 2.8s infinite ease-in-out;
+}
