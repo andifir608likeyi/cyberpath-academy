@@ -402,3 +402,5 @@ const learningPaths = [
         roomIds: ["linux-privesc", "ad-kerberoasting", "buffer-overflow-101"]
     }
 ];
+
+module.exports = { cyberRooms, learningPaths };
