@@ -1,7 +1,9 @@
 (function() {
     // === 1. MATRIX DIGITAL RAIN SUBTLE BACKGROUND ===
     const bgCanvas = document.createElement('canvas');
-    bgCanvas.style.cssText = 'position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:0.06;';
+    bgCanvas.style.cssText = 'position:fixed; inset:0; z-index:0; pointer-events:none; opacity:0.18;';
+    document.querySelectorAll('nav, main, footer').forEach(el => { el.style.position = 'relative'; el.style.zIndex = '1'; });
+
     document.body.prepend(bgCanvas);
     const ctx = bgCanvas.getContext('2d');
 
