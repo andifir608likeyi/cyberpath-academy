@@ -1,24 +1,47 @@
 (function() {
-    // === 1. MATRIX DIGITAL RAIN SUBTLE BACKGROUND ===
+    // === 1. MATRIX DIGITAL RAIN CONTINUOUS LOOP (ANTI-STUCK) ===
     const bgCanvas = document.createElement('canvas');
     bgCanvas.style.cssText = 'position:fixed; inset:0; z-index:0; pointer-events:none; opacity:0.32;';
-    document.querySelectorAll('nav, main, footer').forEach(el => { el.style.position = 'relative'; el.style.zIndex = '1'; });
-
+    document.querySelectorAll('nav, main, footer').forEach(el => {
+        el.style.position = 'relative';
+        el.style.zIndex = '1';
+    });
     document.body.prepend(bgCanvas);
     const ctx = bgCanvas.getContext('2d');
 
-    function resizeMatrix() {
+    const chars = '01ABCDEF#$%@<>/{}[]XYZ98';
+    const fontSize = 15;
+    let columns = 0;
+    let drops = [];
+
+    function initMatrix() {
         bgCanvas.width = window.innerWidth;
         bgCanvas.height = window.innerHeight;
+        columns = Math.ceil(bgCanvas.width / fontSize);
+        drops = [];
+        for (let i = 0; i < columns; i++) {
+            // Sebar posisi awal secara acak dari atas sampai bawah agar langsung penuh & terus mengalir
+            drops[i] = Math.floor(Math.random() * (bgCanvas.height / fontSize));
+        }
     }
-    resizeMatrix();
-    window.addEventListener('resize', resizeMatrix);
+    initMatrix();
+    window.addEventListener('resize', initMatrix);
 
-    const chars = '01ABCDEF#$%@<>/{}[]';
-    const fontSize = 14;
-    let drops = Array(Math.floor(window.innerWidth / fontSize)).fill(1);
+    let lastFrameTime = 0;
+    const fpsInterval = 55; // Kecepatan jatuh halus & konstan
 
-    setInterval(() => {
+    function animateMatrix(timestamp) {
+        requestAnimationFrame(animateMatrix);
+
+        if (timestamp - lastFrameTime < fpsInterval) return;
+        lastFrameTime = timestamp;
+
+        // Lapisan pudar semi-transparan untuk efek jejak ekor
+        ctx.shadowBlur = 0;
+        ctx.fillStyle = 'rgba(7, 13, 25, 0.14)';
+        ctx.fillRect(0, 0, bgCanvas.width, bgCanvas.height);
+
+        // Karakter hijau neon menyala
         ctx.fillStyle = '#4ade80';
         ctx.shadowColor = '#22c55e';
         ctx.shadowBlur = 6;
@@ -26,13 +49,22 @@
 
         for (let i = 0; i < drops.length; i++) {
             const text = chars[Math.floor(Math.random() * chars.length)];
-            ctx.fillText(text, i * fontSize, drops[i] * fontSize);
-            if (drops[i] * fontSize > bgCanvas.height && Math.random() > 0.975) {
-                drops[i] = 0;
+            const x = i * fontSize;
+            const y = drops[i] * fontSize;
+
+            ctx.fillText(text, x, y);
+
+            // Begitu melewati batas bawah layar, langsung reset ke atas secara acak agar tidak pernah berhenti
+            if (y > bgCanvas.height) {
+                if (Math.random() > 0.85) {
+                    drops[i] = 0;
+                }
+            } else {
+                drops[i]++;
             }
-            drops[i]++;
         }
-    }, 65);
+    }
+    requestAnimationFrame(animateMatrix);
 
     // === 2. WEB AUDIO SYNTHESIZER (EFek Suara Terminal & Kemenangan) ===
     let soundEnabled = true;
